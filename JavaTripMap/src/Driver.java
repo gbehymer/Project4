@@ -115,6 +115,41 @@ public class Driver {
 	}
 	
 	private static void runAnimation(ArrayList<TripPoint> path, int seconds, int thisRun) {
+		long startTime = System.currentTimeMillis();
+		long totalMilliseconds = seconds * 1000;
+		
+		int lastIndex = path.size() - 1;
+		
+		for (int i = 0; i <= lastIndex; i++) {
+			// Sleep until the point's turn
+			long wait = startTime + totalMilliseconds * i / lastIndex - System.currentTimeMillis();
+			
+			try {
+				if (wait > 0) {
+					Thread.sleep(wait);
+				}
+			} catch (Exception e) {
+				return;
+			}
+			
+			if (thisRun != currentRun) {
+				return;
+			}
+			
+			TripPoint previous = path.get(i - 1);
+			TripPoint current = path.get(i);
+			
+			Coordinate from = new Coordinate(previous.getLat(), previous.getLon());
+			Coordinate to = new Coordinate(current.getLat(), current.getLon());
+			mapViewer.addMapPolygon(makeLine(from, to));
+			
+			marker.setLat(current.getLat());
+			marker.setLon(current.getLon());
+			mapViewer.repaint();
+		}
+	}
+	
+	private static MapPolygonImpl makeLine() {
 		
 	}
 }
