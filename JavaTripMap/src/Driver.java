@@ -23,7 +23,9 @@ public class Driver {
 	private static JCheckBox stopsBox;
 	private static JButton playButton;
 	private static Image character;
-	private static IconMarker marker;	
+	private static IconMarker marker;
+	
+	private static int currentRun = 0;									// To detect new animations
 	
     public static void main(String[] args) throws FileNotFoundException, IOException {
 
@@ -38,7 +40,7 @@ public class Driver {
     	// Set up frame, include your name in the title
     	JFrame frame = new JFrame(TITLE);
     	frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-    	frame.setSize(1000, 700);
+    	frame.setSize(1000, 750);
     	frame.setLocationRelativeTo(null);
     	frame.setLayout(new BorderLayout());
         
@@ -71,12 +73,23 @@ public class Driver {
         frame.add(mapViewer, BorderLayout.CENTER);
         
         // Add listeners for GUI components
+        playButton.addActionListener(e -> animateTrip());
+        
+        frame.setVisible(true);
         
         // Set the map center and zoom level
-        
-        
+        centerMapOnTrip();
+    }
+    
+    private static void centerMapOnTrip() {
+    	ArrayList<Coordinate> cords = new ArrayList<>();
+    	for (TripPoint p : allPoints) {
+    		cords.add(new Coordinate(p.getLat(), p.getLon()));
+    	}
+    	mapViewer.addMapPolygon(new MapPolygonImpl(cords));
+    	mapViewer.setDisplayToFitMapPolygons();
+    	mapViewer.removeAllMapPolygons();
     }
     
     // Animate the trip based on selections from the GUI components
-    
 }
