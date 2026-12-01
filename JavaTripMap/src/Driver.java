@@ -110,5 +110,11 @@ public class Driver {
 		TripPoint first = path.get(0);
 		marker = new IconMarker(new Coordinate(first.getLat(), first.getLon()), character);
 		mapViewer.addMapMarker(marker);
+		
+    	new Thread(() -> runAnimation(path, seconds, thisRun)).start();
+	}
+	
+	private static void runAnimation(ArrayList<TripPoint> path, int seconds, int thisRun) {
+		
 	}
 }
