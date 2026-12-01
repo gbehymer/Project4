@@ -13,7 +13,6 @@ public class Driver {
 	private static final String TITLE = "Project 4 - Garrett";
 	private static final String USER = "Project4-C S-2334";				// Identifying myself to OSM
 	private static final Integer[] ANIMATION_TIMES = {15, 30, 60, 90};
-	private static final int MAP_MARGIN = 30;								// Space kept around the trip
 
 	private static ArrayList<TripPoint> allPoints;						// Every point with stops
 	private static ArrayList<TripPoint> movingPoints;					// Every point without stops
@@ -120,7 +119,7 @@ public class Driver {
 		
 		int lastIndex = path.size() - 1;
 		
-		for (int i = 0; i <= lastIndex; i++) {
+		for (int i = 1; i <= lastIndex; i++) {
 			// Sleep until the point's turn
 			long wait = startTime + totalMilliseconds * i / lastIndex - System.currentTimeMillis();
 			
@@ -149,7 +148,10 @@ public class Driver {
 		}
 	}
 	
-	private static MapPolygonImpl makeLine() {
+	private static MapPolygonImpl makeLine(Coordinate from, Coordinate to) {
+		MapPolygonImpl line = new MapPolygonImpl(from, to, to);
+		line.setColor(Color.RED);
 		
+		return line;
 	}
 }
