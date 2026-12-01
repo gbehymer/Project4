@@ -1,8 +1,8 @@
 import java.awt.*;
 import java.io.*;
 import java.util.*;
-import java.util.Timer;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 
 import org.openstreetmap.gui.jmapviewer.JMapViewer;
@@ -23,32 +23,42 @@ public class Driver {
 	private static JCheckBox stopsBox;
 	private static JButton playButton;
 	private static Image character;
-	private static IconMarker marker;
-	private static Timer animationTimer;
-	
+	private static IconMarker marker;	
 	
     public static void main(String[] args) throws FileNotFoundException, IOException {
 
     	// Read file and call stop detection
+    	TripPoint.readFile("triplog.csv");
+    	TripPoint.h1StopDetection();
+    	allPoints = TripPoint.getTrip();
+    	movingPoints = TripPoint.getMovingTrip();
     	
+    	character = ImageIO.read(new File("raccoon.png"));
     	
     	// Set up frame, include your name in the title
-    	
+    	JFrame frame = new JFrame(TITLE);
+    	frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    	frame.setSize(1000, 700);
+    	frame.setLocationRelativeTo(null);
+    	frame.setLayout(new BorderLayout());
         
         // Set up Panel for input selections
-        
+        JPanel topPanel = new JPanel();
     	
         // Play Button
-         
+        playButton = new JButton("Play");
     	
         // CheckBox to enable/disable stops
-        
+        stopsBox = new JCheckBox("Include Stops");
     	
         // ComboBox to pick animation time
-        
+        timeBox = new JComboBox<>(ANIMATION_TIMES);
     	
         // Add all to top panel
-        
+        topPanel.add(new JLabel("Animation Time"));
+        topPanel.add(timeBox);
+        topPanel.add(stopsBox);
+        topPanel.add(playButton);
         
         // Set up mapViewer
         
