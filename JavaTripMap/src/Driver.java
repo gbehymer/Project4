@@ -5,7 +5,7 @@ import java.util.*;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 
-import org.openstreetmap.gui.jmapviewer.JMapViewer;
+import org.openstreetmap.gui.jmapviewer.*;
 
 public class Driver {
 	
@@ -61,11 +61,17 @@ public class Driver {
         topPanel.add(playButton);
         
         // Set up mapViewer
+        mapViewer = new JMapViewer();
         
+        Map<String, String> titleHeaders = new HashMap<>();
+        titleHeaders.put("User-Agent", USER);
+        mapViewer.setTileLoader(new OsmTileLoader(mapViewer, titleHeaders));
+
+        frame.add(topPanel, BorderLayout.NORTH);
+        frame.add(mapViewer, BorderLayout.CENTER);
         
         // Add listeners for GUI components
         
-
         // Set the map center and zoom level
         
         
