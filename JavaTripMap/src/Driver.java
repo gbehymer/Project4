@@ -11,7 +11,7 @@ public class Driver {
 
 	// Declare class data
 	private static final String TITLE = "Project 4 - Garrett";
-	private static final String USER = "Project4-C S-2334";				// Identifying myself to OSM
+	private static final String USER = "Project 4 - C S-2334";			// Identifying myself to OSM
 	private static final Integer[] ANIMATION_TIMES = {15, 30, 60, 90};
 
 	private static ArrayList<TripPoint> allPoints;						// Every point with stops
@@ -151,6 +151,7 @@ public class Driver {
 	private static MapPolygonImpl makeLine(Coordinate from, Coordinate to) {
 		MapPolygonImpl line = new MapPolygonImpl(from, to, to);
 		line.setColor(Color.RED);
+		line.setStroke(new BasicStroke(3, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));	// Should fix the jagged edge thing
 		
 		return line;
 	}
